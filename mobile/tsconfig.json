@@ -1,0 +1,15 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    // Expo's base sets customConditions: ["react-native"], which resolves
+    // react-native-iap to its raw .ts source rather than its .d.ts. That source
+    // references `global`, so Node's types have to be in scope or the whole
+    // typecheck fails on a file we don't own.
+    "types": ["node", "react"]
+  },
+  "exclude": ["node_modules"]
+}

@@ -25,3 +25,20 @@ build/
 
 # Per-bot stats output (ephemeral on Railway; local-only when developing)
 *_stats/
+
+# API service
+api/.venv/
+api/*.db
+# Cover art is committed; episode video is not.
+api/static/**/*.mp4
+api/static/**/*.mov
+tools/.fontcache/
+
+# Expo app
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/android/
+mobile/ios/
+mobile/*.keystore
+mobile/*.jks
