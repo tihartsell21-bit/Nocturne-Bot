@@ -1,0 +1,50 @@
+name: Build Android app
+
+# Manual only. EAS builds consume build credits, so this never runs on push.
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Which EAS build profile to use
+        type: choice
+        options: [preview, production]
+        default: preview
+      submit:
+        description: Submit to Play internal testing when the build finishes
+        type: boolean
+        default: false
+
+jobs:
+  build:
+    name: EAS build (${{ inputs.profile }})
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Set up EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          # Create at expo.dev → Account settings → Access tokens,
+          # then add as a repository secret named EXPO_TOKEN.
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - run: npm ci
+      - run: npm run typecheck
+
+      - name: Build
+        run: eas build --platform android --profile ${{ inputs.profile }} --non-interactive --wait
+
+      - name: Submit to Play internal testing
+        if: ${{ inputs.submit && inputs.profile == 'production' }}
+        # Requires the Play service-account JSON in EAS as a build secret,
+        # or the path configured in eas.json submit.production.
+        run: eas submit --platform android --latest --non-interactive

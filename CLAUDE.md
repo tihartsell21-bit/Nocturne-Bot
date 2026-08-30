@@ -1,8 +1,10 @@
 # Nocturne-Bot Monorepo
 
-Five separate Discord bots, deployed independently on Railway. Each lives in
-its own folder with its own `bot.py`, `Procfile`, `requirements.txt`, and
-`.env.example`.
+Five separate Discord bots, deployed independently on Railway, plus the
+Eridian mobile app (`mobile/`) and its API (`api/`).
+
+Each bot lives in its own folder with its own `bot.py`, `Procfile`,
+`requirements.txt`, and `.env.example`.
 
 ## Bots
 
@@ -17,6 +19,27 @@ its own folder with its own `bot.py`, `Procfile`, `requirements.txt`, and
 The four "boys" (Caleb / Gabe / Silas / Kael) handle romance with server
 members. Nocturne does not — that's a non-negotiable in his prompt. He's the
 house; they're the doors.
+
+## The app (`mobile/` + `api/`)
+
+`mobile/` is **Eridian** — a vertical short-drama app for Google Play where
+viewers also chat with the characters. `api/` is its FastAPI backend on
+Railway. See `docs/play-launch.md` for the release process.
+
+- **The OpenRouter key never goes in `mobile/`.** An APK can be unpacked.
+  Anything under `mobile/` — `EXPO_PUBLIC_*` vars included — is public.
+- **`api/personas.py` is generated. Never hand-edit it.** Run
+  `python3 tools/sync_personas.py` after changing a bot's prompt. The script
+  reads the bots and writes the app; it never writes to a bot.
+- **The app build is not the Discord build.** Google Play prohibits sexually
+  explicit content, so the sync script drops each persona's CONSENT FRAMEWORK
+  and PACING sections and appends `APP_CONDUCT`. Do not loosen that block to
+  make the app match Discord — it is what keeps the listing alive.
+- **Coin amounts are server-side.** `api/billing.py` is authoritative; the
+  client only displays. Purchases are credited only after Google verifies the
+  token, and finished as consumable only after that.
+- Play requires the in-app report flow and account deletion. Both exist. Don't
+  remove them, and read the `report` table.
 
 ## Hard rules
 
@@ -38,6 +61,7 @@ house; they're the doors.
 ## Git workflow
 
 - The designated development branch is `claude/nocturne-bot-repo-Vmn4t`.
+  App work has been on `claude/google-play-app-dev-ml5k6m`.
 - After a squash-merge to `main`, the feature branch ends up with orphaned commits relative to `main`. Sync with `git reset --hard origin/main` and force-push with `--force-with-lease` — safe because the previous commits are preserved in `main`'s squash-merge.
 - Create PRs as draft, mark ready, squash-merge. The user has approved this flow.
 
@@ -65,3 +89,13 @@ When the user asks to update a bot's system prompt:
 5. Commit, push, PR, merge — Railway redeploys automatically.
 
 Never edit another bot's prompt as a side effect.
+
+## Checks before pushing
+
+```bash
+cd api && .venv/bin/python smoke_test.py    # full request path, model stubbed
+cd mobile && npm run typecheck
+python3 tools/sync_personas.py              # then confirm no diff in api/personas.py
+```
+
+CI runs all three, plus an Android bundle.
