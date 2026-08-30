@@ -32,10 +32,10 @@ api/*.db
 api/static/
 
 # Expo app
-app/node_modules/
-app/.expo/
-app/dist/
-app/android/
-app/ios/
-app/*.keystore
-app/*.jks
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/android/
+mobile/ios/
+mobile/*.keystore
+mobile/*.jks
