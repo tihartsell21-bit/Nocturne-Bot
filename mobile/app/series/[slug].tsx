@@ -11,7 +11,7 @@ import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { InsufficientCoinsError, api } from '@/api/client';
+import { InsufficientCoinsError, api, mediaUrl } from '@/api/client';
 import type { Episode, SeriesDetail } from '@/api/types';
 import { Button, CoinBadge, ErrorView, Loading, Screen, formatDuration } from '@/components/ui';
 import { useSession } from '@/state/session';
@@ -101,7 +101,7 @@ export default function SeriesScreen() {
     <Screen>
       <ScrollView contentContainerStyle={{ paddingBottom: space(10) }}>
         <View style={styles.hero}>
-          <Image source={detail.cover_url} style={styles.cover} contentFit="cover" transition={200} />
+          <Image source={mediaUrl(detail.cover_url)} style={styles.cover} contentFit="cover" transition={200} />
           <View style={styles.heroBody}>
             <Text style={styles.tagline}>{detail.tagline}</Text>
             <Text style={styles.meta}>{detail.episode_count} episodes</Text>

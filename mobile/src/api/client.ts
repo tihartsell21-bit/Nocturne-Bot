@@ -155,4 +155,17 @@ export const api = {
     }),
 };
 
+/**
+ * Resolve a media URL from the API.
+ *
+ * The server returns absolute URLs once MEDIA_BASE_URL points at a CDN, but
+ * falls back to paths under its own /static mount before then. Those arrive
+ * relative and have to be joined to the API host or the image silently fails.
+ */
+export function mediaUrl(url: string | null | undefined): string | undefined {
+  if (!url) return undefined;
+  if (/^https?:\/\//.test(url)) return url;
+  return `${BASE_URL}${url.startsWith('/') ? '' : '/'}${url}`;
+}
+
 export { BASE_URL };

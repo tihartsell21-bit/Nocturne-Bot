@@ -124,7 +124,9 @@ def seed_if_empty(session: Session) -> None:
                     number=index,
                     title=title,
                     duration_seconds=90,
-                    video_path=f"series/{entry['slug']}/ep-{index:02d}.mp4",
+                    # No footage yet. An empty path makes the client fall back
+                    # to the episode card instead of trying to play a 404.
+                    video_path="",
                     thumb_path=f"series/{entry['slug']}/ep-{index:02d}.jpg",
                     is_free=free,
                     coin_cost=0 if free else DEFAULT_COST,

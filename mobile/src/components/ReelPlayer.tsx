@@ -12,6 +12,7 @@ import { useVideoPlayer, VideoView } from 'expo-video';
 import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { mediaUrl } from '@/api/client';
 import type { FeedItem } from '@/api/types';
 import { colors, radius, space, type } from '@/theme';
 
@@ -61,7 +62,12 @@ export function ReelPlayer({ item, height, active, onOpenSeries, onTalk, onRepor
           />
         </Pressable>
       ) : (
-        <Image source={episode.thumb_url} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />
+        <Image
+          source={mediaUrl(episode.thumb_url)}
+          style={StyleSheet.absoluteFill}
+          contentFit="cover"
+          transition={200}
+        />
       )}
 
       <View style={styles.scrim} pointerEvents="none" />

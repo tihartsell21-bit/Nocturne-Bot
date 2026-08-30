@@ -7,9 +7,11 @@ never sees it.
 
 from contextlib import asynccontextmanager
 from datetime import date
+from pathlib import Path
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from sqlmodel import Session, col, func, select
 
 import billing
@@ -50,6 +52,13 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Cover art and episode cards ship with the service, so a fresh deploy has a
+# populated catalog before any CDN exists. Setting MEDIA_BASE_URL moves media
+# to a CDN without touching a single stored path.
+STATIC_DIR = Path(__file__).resolve().parent / "static"
+if STATIC_DIR.is_dir():
+    app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 api = APIRouter(prefix="/v1")
 

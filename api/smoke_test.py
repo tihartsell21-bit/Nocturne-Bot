@@ -35,8 +35,29 @@ def check(label, condition, extra=""):
         FAILURES.append(label)
 
 
+def stamp_video_paths():
+    """Give every seeded episode a video path.
+
+    The shipped catalog has none until real footage exists, but the access
+    rules — a locked episode must never leak its source, an unlocked one must
+    expose it — are exactly what these tests are for. So the fixture supplies
+    the footage the catalog doesn't have yet.
+    """
+    from sqlmodel import Session, select
+
+    from db import engine
+    from models import Episode
+
+    with Session(engine) as session:
+        for episode in session.exec(select(Episode)).all():
+            episode.video_path = f"series/test/ep-{episode.number:02d}.mp4"
+            session.add(episode)
+        session.commit()
+
+
 def main():
     with TestClient(app) as client:
+        stamp_video_paths()
         print("\nauth")
         r = client.post("/v1/auth/device", json={"device_id": "smoke-device-0001"})
         check("device auth returns 200", r.status_code == 200, r.text)

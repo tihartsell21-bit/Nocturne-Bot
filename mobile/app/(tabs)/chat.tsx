@@ -6,7 +6,7 @@ import React, { useCallback, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { api } from '@/api/client';
+import { api, mediaUrl } from '@/api/client';
 import type { Character } from '@/api/types';
 import { CoinBadge, ErrorView, Loading, Screen } from '@/components/ui';
 import { useSession } from '@/state/session';
@@ -68,7 +68,7 @@ export default function CharactersScreen() {
               { borderColor: pressed ? item.accent : colors.border },
             ]}
           >
-            <Image source={item.avatar_url} style={styles.avatar} contentFit="cover" transition={200} />
+            <Image source={mediaUrl(item.avatar_url)} style={styles.avatar} contentFit="cover" transition={200} />
             <View style={{ flex: 1, gap: space(1) }}>
               <Text style={styles.name}>{item.name}</Text>
               <Text style={styles.role} numberOfLines={2}>

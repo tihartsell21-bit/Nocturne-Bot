@@ -6,7 +6,7 @@ import React, { useCallback, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { api } from '@/api/client';
+import { api, mediaUrl } from '@/api/client';
 import type { Series } from '@/api/types';
 import { CoinBadge, EmptyState, ErrorView, Loading, Screen } from '@/components/ui';
 import { useSession } from '@/state/session';
@@ -76,7 +76,7 @@ export default function BrowseScreen() {
             onPress={() => router.push(`/series/${item.slug}`)}
             style={({ pressed }) => [styles.card, pressed && { opacity: 0.8 }]}
           >
-            <Image source={item.cover_url} style={styles.cover} contentFit="cover" transition={200} />
+            <Image source={mediaUrl(item.cover_url)} style={styles.cover} contentFit="cover" transition={200} />
             <View style={styles.cardBody}>
               <Text style={styles.cardTitle} numberOfLines={2}>
                 {item.title}

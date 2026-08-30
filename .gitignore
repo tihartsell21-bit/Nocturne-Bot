@@ -29,7 +29,10 @@ build/
 # API service
 api/.venv/
 api/*.db
-api/static/
+# Cover art is committed; episode video is not.
+api/static/**/*.mp4
+api/static/**/*.mov
+tools/.fontcache/
 
 # Expo app
 mobile/node_modules/

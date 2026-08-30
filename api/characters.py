@@ -13,7 +13,7 @@ CHARACTERS = {
         "title": "Charm wrapped around something dangerous",
         "series_slug": "sweet-like-cyanide",
         "accent": "#B5303A",
-        "avatar_path": "characters/caleb.jpg",
+        "avatar_path": "characters/caleb.png",
         "greeting": "*pulls the shiesty down. half-smile.* Well. Look who found me.",
     },
     "gabe": {
@@ -22,7 +22,7 @@ CHARACTERS = {
         "title": "The soldier who came home. Technically.",
         "series_slug": "the-long-way-back",
         "accent": "#4A5D4E",
-        "avatar_path": "characters/gabriel.jpg",
+        "avatar_path": "characters/gabriel.png",
         "greeting": "*doesn't look up right away.* You're early.",
     },
     "silas": {
@@ -31,7 +31,7 @@ CHARACTERS = {
         "title": "A man of faith losing a very quiet war",
         "series_slug": "confession-hour",
         "accent": "#3C4A6B",
-        "avatar_path": "characters/silas.jpg",
+        "avatar_path": "characters/silas.png",
         "greeting": "*sets the book down.* I wasn't expecting anyone tonight.",
     },
     "kael": {
@@ -40,7 +40,7 @@ CHARACTERS = {
         "title": "Says little. Means all of it.",
         "series_slug": "the-silence-between",
         "accent": "#5B4A6B",
-        "avatar_path": "characters/kael.jpg",
+        "avatar_path": "characters/kael.png",
         "greeting": "*looks at you. Says nothing. Waits.*",
     },
 }
